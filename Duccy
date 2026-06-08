@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUCKY v0.0.1 | globalstime</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0d1117;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh}
+        .phone{width:100%;max-width:400px;height:100vh;max-height:650px;background:#161b22;border:3px solid #f5c842;border-radius:25px;display:flex;flex-direction:column;overflow:hidden}
+        .header{background:#f5c842;padding:15px;text-align:center;font-weight:bold;color:#161b22;font-size:20px}
+        .header span{font-size:12px;display:block;opacity:.7}
+        .chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+        .msg{max-width:80%;padding:10px 14px;border-radius:15px;font-size:14px;word-wrap:break-word}
+        .user{background:#f5c842;color:#0d1117;align-self:flex-end;border-bottom-right-radius:4px}
+        .duck{background:#21262d;color:#f5c842;align-self:flex-start;border-bottom-left-radius:4px;border-left:3px solid #f5c842}
+        .btns{display:flex;flex-wrap:wrap;gap:5px;padding:8px;border-top:1px solid #30363d}
+        .btns button{background:#21262d;color:#f5c842;border:1px solid #30363d;padding:8px 12px;border-radius:15px;font-size:11px;cursor:pointer}
+        .btns button:active{background:#f5c842;color:#000}
+        .input{display:flex;padding:10px;gap:8px;border-top:2px solid #f5c842}
+        .input input{flex:1;padding:12px;border-radius:20px;border:2px solid #30363d;background:#0d1117;color:#f5c842;font-size:14px;outline:none}
+        .input button{background:#f5c842;color:#0d1117;border:none;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:bold}
+        .dev{background:#e94560!important;color:#fff!important;display:none;padding:2px 8px;border-radius:10px;font-size:10px;margin-left:5px}
+        .dev.on{display:inline}
+    </style>
+</head>
+<body>
+<div class="phone">
+    <div class="header">
+        🦆 DUCKY v0.0.1 <span id="devbadge" class="dev">DEV</span>
+        <span>globalstime | 08.06.2026</span>
+    </div>
+    <div class="chat" id="chat">
+        <div class="msg duck">Кря! Я DUCKY v0.0.1!<br>Код разраба: утка1972</div>
+    </div>
+    <div class="btns">
+        <button onclick="send('/MYduck')">😡 Злая</button>
+        <button onclick="send('/ducky_bread')">🍞 Милая</button>
+        <button onclick="send('/bucky_myducky')">🤬 Мат</button>
+        <button onclick="send('/DDUUCCKK')">🦆 Утиный</button>
+        <button onclick="send('/glavDuck')">👑 Автор</button>
+        <button onclick="send('/Secret_sword')">🔐 Код</button>
+    </div>
+    <div class="input">
+        <input id="inp" placeholder="Крякай сюда..." onkeypress="if(event.key==='Enter')send()">
+        <button onclick="send()">➤</button>
+    </div>
+</div>
+<script>
+var dev=!1;
+var h=["СУКА","БЛЯДЬ","НАХУЙ","ПИЗДЕЦ","МРАЗЬ","ГОВНО","ЕБАТЬ","ХУЙ"];
+function r(n){return h[Math.floor(Math.random()*h.length)]}
+function t(s){return s.split(" ").map(function(){return "кря"}).join(" ")}
+function p(m){
+    if(m=="утка1972"){dev=!0;document.getElementById("devbadge").classList.add("on");return "🔓 Разработчик!"}
+    if(m=="/reset"&&dev){dev=!1;document.getElementById("devbadge").classList.remove("on");return "🔄 Сброс!"}
+    if(m=="/FDUCK"&&dev){var a=[];for(var i=0;i<10;i++)a.push(r());return a.join(" ")+"!!!"}
+    if(m=="/MYduck")return "Слышь, сука, я злая утка без хлеба! КРЯ!"
+    if(m=="/ducky_bread")return "Кря-кря! Я милая уточка! 🍞💛"
+    if(m=="/bucky_myducky"){var b=[];for(var i=0;i<8;i++)b.push(r());return b.join(" ")+"!!!"}
+    if(m.startsWith("/DDUUCCKK"))return t(m)+" 🦆"
+    if(m=="/glavDuck")return "👑 globalstime | глобалщик (ютубер) | 08.06.2026"
+    if(m=="/Secret_sword")return "🔐 Секретное слово: утка1972"
+    if(["привет","ку","hi","hello"].includes(m.toLowerCase()))return "Кря! Привет! 🦆"
+    return "Кря! v0.0.1: «"+m+"» 🦆"
+}
+function add(txt,cls){
+    var d=document.createElement("div");
+    d.className="msg "+cls;
+    d.textContent=txt;
+    document.getElementById("chat").appendChild(d);
+    document.getElementById("chat").scrollTop=9999
+}
+function send(m){
+    var msg=m||document.getElementById("inp").value.trim();
+    if(!msg)return;
+    add(msg,"user");
+    if(!m)document.getElementById("inp").value="";
+    add(p(msg),"duck")
+}
+</script>
+</body>
+</html>
